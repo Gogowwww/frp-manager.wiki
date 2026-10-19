@@ -10,11 +10,53 @@ numéro. Les versions antérieures à 0.0.51 sont décrites dans les
 
 ## [Non publié]
 
+## [0.1.0] - 2026-10-19
+
+Le port attribué par le serveur s'affiche dans Ports.
+
+Pré-release.
+
+### Ajouté
+
+- **Port attribué par le serveur** : un port ouvert sans numéro (`remotePort`
+  absent ou à 0), dont frps choisit le port, affiche dans Ports l'adresse
+  publique réellement attribuée, avec un badge « Attribué ». Le panel la lit
+  sur le tableau de bord local de frpc (`[webServer]`) ; s'il n'est pas
+  activé, un message explique comment l'activer. Un port en erreur côté frpc
+  (port déjà pris…) porte un badge « Erreur » avec le message de frpc.
+
+### Corrigé
+
+- Un port ouvert avec `remotePort = 0` s'affichait « serveur:0 » au lieu de
+  « port attribué par le serveur ».
+
+## [0.0.60] - 2026-10-19
+
+Un service frps ou frpc supprimé se réinstalle depuis le tableau de bord.
+
+Pré-release.
+
+### Ajouté
+
+- **Réinstaller un service frps ou frpc supprimé** : quand le tableau de bord
+  n'a plus de service frps (ou frpc), un bouton « Réinstaller frps » recrée
+  `frps.service` comme à l'installation, sur `/etc/frp/frps.toml` : la
+  configuration conservée à la suppression, sinon une configuration par
+  défaut. Le programme est retéléchargé (et vérifié) s'il manque. Le service
+  est créé arrêté, à démarrer depuis sa carte ; le journal s'affiche dans une
+  fenêtre.
+
+### Corrigé
+
+- Le suivi d'une installation de frp pouvait s'arrêter avant la fin (sur une
+  ligne « [OK] » intermédiaire) : le serveur indique maintenant lui-même quand
+  la tâche est terminée et si elle a réussi.
+
 ## [0.0.59] - 2026-10-12
 
 Connexion par passkey, et la documentation dans le wiki GitHub.
 
-Pré-release.
+Pré-release, puis release définitive le même jour.
 
 ### Ajouté
 
@@ -312,7 +354,9 @@ Version consacrée à la sécurité. La mise à jour depuis le panel ou par
 - Tests pytest (connexion, migration du hash, validation TOML, noms de
   services, archives) et intégration continue : tests, ruff, pip-audit.
 
-[Non publié]: https://github.com/Gogowwww/frp-manager/compare/v0.0.59...HEAD
+[Non publié]: https://github.com/Gogowwww/frp-manager/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Gogowwww/frp-manager/compare/v0.0.60...v0.1.0
+[0.0.60]: https://github.com/Gogowwww/frp-manager/compare/v0.0.59...v0.0.60
 [0.0.59]: https://github.com/Gogowwww/frp-manager/compare/v0.0.58...v0.0.59
 [0.0.58]: https://github.com/Gogowwww/frp-manager/compare/v0.0.57...v0.0.58
 [0.0.57]: https://github.com/Gogowwww/frp-manager/compare/v0.0.56...v0.0.57

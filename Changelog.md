@@ -10,11 +10,52 @@ number. Versions older than 0.0.51 are described in the
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-10-19
+
+The port assigned by the server shows in Ports.
+
+Pre-release.
+
+### Added
+
+- **Port assigned by the server**: a port opened without a number
+  (`remotePort` missing or 0), whose port frps picks, now shows in Ports the
+  public address actually assigned, with an "Assigned" badge. The panel reads
+  it from frpc's local dashboard (`[webServer]`); when it is off, a message
+  explains how to turn it on. A port in error on the frpc side (port already
+  taken…) gets an "Error" badge with frpc's message.
+
+### Fixed
+
+- A port opened with `remotePort = 0` was shown as "server:0" instead of
+  "port assigned by the server".
+
+## [0.0.60] - 2026-10-19
+
+A deleted frps or frpc service can be reinstalled from the dashboard.
+
+Pre-release.
+
+### Added
+
+- **Reinstall a deleted frps or frpc service**: when the dashboard no longer
+  has a frps (or frpc) service, a "Reinstall frps" button creates
+  `frps.service` again as the installer does, on `/etc/frp/frps.toml`: the
+  configuration kept when it was deleted, or else a default one. The program
+  is downloaded (and verified) if it is missing. The service is created
+  stopped, to be started from its card; the log is shown in a dialog.
+
+### Fixed
+
+- Following a frp installation could stop before the end (on an intermediate
+  “[OK]” line): the server now reports when the task is over and whether it
+  succeeded.
+
 ## [0.0.59] - 2026-10-12
 
 Sign in with a passkey, and the documentation in the GitHub wiki.
 
-Pre-release.
+Pre-release, then final release, on the same day.
 
 ### Added
 
@@ -297,7 +338,9 @@ seamless: the existing password keeps working.
 - pytest tests (login, hash migration, TOML validation, service names,
   archives) and continuous integration: tests, ruff, pip-audit.
 
-[Unreleased]: https://github.com/Gogowwww/frp-manager/compare/v0.0.59...HEAD
+[Unreleased]: https://github.com/Gogowwww/frp-manager/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Gogowwww/frp-manager/compare/v0.0.60...v0.1.0
+[0.0.60]: https://github.com/Gogowwww/frp-manager/compare/v0.0.59...v0.0.60
 [0.0.59]: https://github.com/Gogowwww/frp-manager/compare/v0.0.58...v0.0.59
 [0.0.58]: https://github.com/Gogowwww/frp-manager/compare/v0.0.57...v0.0.58
 [0.0.57]: https://github.com/Gogowwww/frp-manager/compare/v0.0.56...v0.0.57
